@@ -8,9 +8,7 @@
 #include <memory>
 
 namespace abyss {
-void BuildStage1(ArmyManager& army){
-    army.Clear();
-
+void AddHeroes(ArmyManager& army){
     std::shared_ptr<warrior> w = std::make_shared<warrior>();
     army.AddUnit(w);
     w->Announce();
@@ -22,6 +20,10 @@ void BuildStage1(ArmyManager& army){
     std::shared_ptr<cleric> c = std::make_shared<cleric>();
     army.AddUnit(c);
     c->Announce();
+}
+void BuildStage1(ArmyManager& army){
+    army.Clear();
+    AddHeroes(army);
 
     std::shared_ptr<goblin> g1 = std::make_shared<goblin>("gob1");
     army.AddUnit(g1);
@@ -42,6 +44,23 @@ void BuildStage1(ArmyManager& army){
     std::shared_ptr<archer> arc3 = std::make_shared<archer>("a3");
     army.AddUnit(arc3);
     arc3->Announce();
+}
+void BuildStage2(ArmyManager& army){
+    army.Clear();
+    AddHeroes(army);
+
+    std::shared_ptr<mage> m = std::make_shared<mage>();
+    army.AddUnit(m);
+    m->Announce();
+
+    std::shared_ptr<skeleton_guard> sgu1 = std::make_shared<skeleton_guard>("sg1");
+    army.AddUnit(sgu1);
+    sgu1->Announce();
+
+    std::shared_ptr<skeleton_guard> sgu2 = std::make_shared<skeleton_guard>("sg2");
+    army.AddUnit(sgu2);
+    sgu2->Announce();
+
 }
 }
 // 在这里定义三关的配置

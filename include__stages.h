@@ -8,6 +8,7 @@ namespace abyss {
 
 // 在这里声明构造三关的函数
 void BuildStage1(ArmyManager& army);
+void BuildStage2(ArmyManager& army);
 
 }  // namespace abyss
 
