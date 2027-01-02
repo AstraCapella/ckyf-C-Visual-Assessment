@@ -44,12 +44,12 @@ namespace abyss {
     }
 
     void Battle::Act(Unit& actor){
-        if(!(actor.Alive()) || army_.AliveOf(!(actor.IsHero)) == nullptr){return;}
+        if(!actor.Alive() || army_.AliveOf(!actor.IsHero()).empty()){return;}
 
         
 
         if(actor.IsHero()){
-            Unit* target = army_.FirstAlive(army_.AliveOf(false));
+            Unit* target = army_.FirstAlive(false);;
             actor.OnTurn(*this);
             int actual = target->TakeDamage(actor.Power());
             Attack(actor.Id(),target->Id(),actual);
@@ -62,16 +62,16 @@ namespace abyss {
 
         else if(!(actor.IsHero())){
             std::vector<Unit*> target = army_.AliveOf(true);
-            Unit* target_choice = std::find_if(
-                target.begin(),
-                target.end(),
-
-                [](const auto& x){
-                    return ((*x).get()->Id() == "shield");
-                }
+            auto shield_finder = std::find_if(
+                    target.begin(),
+                    target.end(),
+                    [](Unit* x){
+                       return x->Id() == "shield";
+                    }
             );
+            Unit* target_choice = nullptr;
 
-            if(target_choice == target.end()){
+            if(shield_finder == target.end()){
                 target_choice = army_.FirstAlive(true);
                 actor.OnTurn(*this);
                 int actual = target_choice->TakeDamage(actor.Power());
@@ -82,6 +82,7 @@ namespace abyss {
             }
 
             else{
+                target_choice = *shield_finder;
                 actor.OnTurn(*this);
                 int actual = target_choice->TakeDamage(actor.Power());
                 Attack(actor.Id(),target_choice->Id(),actual);
