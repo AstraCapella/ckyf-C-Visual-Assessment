@@ -6,44 +6,29 @@
 
 namespace abyss {
 
-class gob1 : public Unit{
+class goblin : public Unit{
+    public:
+    goblin();
+
     virtual bool IsHero() const override;
     virtual void OnTurn(BattleContext& ctx);
-    virtual int Power() const override;
-    virtual int TakeDamage(int damage) override;
+    
+    
 
-}
+};
 
-class gob2 : public Unit{
+
+class archer : public Unit{
+    public:
+    archer();
+
     virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx);
-    virtual int Power() const override;
-    virtual int TakeDamage(int damage) override;
+    virtual void OnTurn(BattleContext& ctx) override;
+    
+    
 
-}
-class a1 : public Unit{
-    virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx);
-    virtual int Power() const override;
-    virtual int TakeDamage(int damage) override;
+};
 
-}
-
-class a2 : public Unit{
-    virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx);
-    virtual int Power() const override;
-    virtual int TakeDamage(int damage) override;
-
-}
-
-class a3 : public Unit{
-    virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx);
-    virtual int Power() const override;
-    virtual int TakeDamage(int damage) override;
-
-}
 
 // 在这里声明你的敌人类型
 

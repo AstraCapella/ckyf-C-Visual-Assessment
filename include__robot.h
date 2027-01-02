@@ -8,29 +8,38 @@ namespace abyss {
 
 // 在这里声明你的三个我方单位类
 class warrior : public Unit{
+public:
+    warrior();
+
     virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx);
+    virtual void OnTurn(BattleContext& ctx)override;
     virtual int Power() const override;
     virtual int TakeDamage(int damage) override;
 
-}
+};
 
 
 class shield : public Unit{
+public:
+    shield();
+
     virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx);
+    virtual void OnTurn(BattleContext& ctx)override;
     virtual int Power() const override;
     virtual int TakeDamage(int damage) override;
 
-}
+};
 
 class cleric : public Unit{
-    virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx);
-    virtual int Power() const override;
-    virtual int TakeDamage(int damage) override;
+public:
+    cleric();
 
-}
+    virtual bool IsHero() const override;
+    virtual void OnTurn(BattleContext& ctx)override;
+    virtual int Power() const override;
+    
+
+};
 
 
 
