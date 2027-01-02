@@ -23,8 +23,8 @@ namespace abyss {
     std::vector<Unit*> ArmyManager::AliveOf(bool hero_side) const{
         std::vector<Unit*> target;
         for(auto x :units_){
-            if(x->IsHero()==hero_side){
-                target.push_back(x);
+            if(x->IsHero()==hero_side && x->Alive()){
+                target.push_back(x.get());
             }
         
         }
@@ -37,7 +37,7 @@ namespace abyss {
             units_.end(),
 
             [hero_side](const auto& x){
-                return x->IsHero()==hero_side;
+                return (x->IsHero()==hero_side && x->Alive());
             }
         );
         return count;
@@ -55,12 +55,10 @@ namespace abyss {
         if(target == units_.end()){
             return nullptr;
         }
-        return target;
+        return (*target).get();
     }
     void ArmyManager::Clear(){
-        for(auto x:units_){
-            delete x;
-        }
+        units_.clear();
     }
 
 // 在这里实现管理类
