@@ -14,6 +14,8 @@ namespace abyss {
 
         void SpawnEnemyUnit(std::shared_ptr<Unit> unit) override;
         void Act(Unit& actor);
+        void PlayRound();
+        bool Fight();
 
         // 召唤
         void SpawnEnemy(
@@ -44,7 +46,17 @@ namespace abyss {
     }
 
     void Battle::Act(Unit& actor){
-        if(!actor.Alive() || army_.AliveOf(!actor.IsHero()).empty()){return;}
+        if(!(actor.Alive())){return;}
+
+
+        if(actor.Id() == "cleric"){
+            actor.OnTurn(*this);
+            return;
+
+        }
+
+
+        if(army_.FirstAlive(!actor.IsHero()) == nullptr){return;}
 
         
 
@@ -95,10 +107,31 @@ namespace abyss {
         }
     }
 
+    void Battle::PlayRound(){
+        for(const auto& x : army_.AliveOf(true)){
+            Act(*x);
+        }
+        for(const auto& x : army_.AliveOf(false)){
+            Act(*x);
+        }
+    }
+
+    bool Battle::Fight(){
+        while(!(army_.FirstAlive(true)==nullptr) && !(army_.FirstAlive(false)==nullptr)){
+            PlayRound();
+            
+        }
+        if ((!(army_.FirstAlive(true)==nullptr) && (army_.FirstAlive(false)==nullptr))){
+            return true;
+        }
+        else{return false;}
+    }
+
     void RunAllStages(){
         StageMark(1,"腐化前哨");
         Battle battle;
         battle.SetupStage1();
+        battle.Fight();
     }
 
 // 在这里实现三关的主循环
