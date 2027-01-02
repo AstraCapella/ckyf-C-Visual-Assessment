@@ -12,9 +12,7 @@ namespace abyss {
 
         std::vector<Unit*> AliveOf(bool hero_side) override;
 
-        void SpawnEnemyUnit(
-            std::shared_ptr<Unit> unit
-        ) override;
+        void SpawnEnemyUnit(std::shared_ptr<Unit> unit) override;
 
         // 召唤
         void SpawnEnemy(
@@ -30,8 +28,23 @@ namespace abyss {
             int
         ) override {}
     };
+
+    void Battle::SetupStage1(){
+        BuildStage1(army_);
+    }
+
+    std::vector<Unit*> Battle::AliveOf(bool hero_side){
+        return army_.AliveOf(hero_side);
+    }
+
+    void Battle::SpawnEnemyUnit(std::shared_ptr<Unit> unit){
+        army_.AddUnit(unit);
+    }
+
     void RunAllStages(){
         StageMark(1,"腐化前哨");
+        Battle battle;
+        battle.SetupStage1();
     }
 
 // 在这里实现三关的主循环
