@@ -13,6 +13,7 @@ namespace abyss {
         std::vector<Unit*> AliveOf(bool hero_side) override;
 
         void SpawnEnemyUnit(std::shared_ptr<Unit> unit) override;
+        void Act(Unit& actor);
 
         // 召唤
         void SpawnEnemy(
@@ -40,6 +41,57 @@ namespace abyss {
     void Battle::SpawnEnemyUnit(std::shared_ptr<Unit> unit){
         army_.AddUnit(unit);
         unit->Announce();
+    }
+
+    void Battle::Act(Unit& actor){
+        if(!(actor.Alive()) || army_.AliveOf(!(actor.IsHero)) == nullptr){return;}
+
+        
+
+        if(actor.IsHero()){
+            Unit* target = army_.FirstAlive(army_.AliveOf(false));
+            actor.OnTurn(*this);
+            int actual = target->TakeDamage(actor.Power());
+            Attack(actor.Id(),target->Id(),actual);
+
+            if(!(target->Alive())){
+                Die(target->Id());
+            }
+
+        }
+
+        else if(!(actor.IsHero())){
+            std::vector<Unit*> target = army_.AliveOf(true);
+            Unit* target_choice = std::find_if(
+                target.begin(),
+                target.end(),
+
+                [](const auto& x){
+                    return ((*x).get()->Id() == "shield");
+                }
+            );
+
+            if(target_choice == target.end()){
+                target_choice = army_.FirstAlive(true);
+                actor.OnTurn(*this);
+                int actual = target_choice->TakeDamage(actor.Power());
+                Attack(actor.Id(),target_choice->Id(),actual);
+                if(!(target_choice->Alive())){
+                    Die(target_choice->Id());
+                }
+            }
+
+            else{
+                actor.OnTurn(*this);
+                int actual = target_choice->TakeDamage(actor.Power());
+                Attack(actor.Id(),target_choice->Id(),actual);
+                if(!(target_choice->Alive())){
+                    Die(target_choice->Id());
+                }
+
+            }
+            
+        }
     }
 
     void RunAllStages(){
