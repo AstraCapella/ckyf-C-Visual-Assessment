@@ -10,8 +10,17 @@
 
 namespace abyss {
 
-// 在这里声明你的管理类
-
+class ArmyManager{
+private:
+    std::vector<std::shared_ptr<Unit>> units_;
+public:
+    void AddUnit(std::shared_ptr<Unit> unit);
+    Unit* FindById(const std::string& id) const;
+    int LivingCount(bool hero_side) const;
+    std::vector<Unit*> AliveOf(bool hero_side) const;
+    Unit* FirstAlive (bool hero_side) const;
+    void Clear();
+};
 }  // namespace abyss
 
 #endif  // ARMY_MANAGER_H_

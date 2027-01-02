@@ -6,27 +6,23 @@
 
 namespace abyss {
 
-class goblin : public Unit{
-    public:
-    goblin();
+class goblin : public Unit {
+public:
+    explicit goblin(const std::string& id);
 
-    virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx);
-    
-    
-
+    bool IsHero() const override;
+    int Power() const override;
+    void OnTurn(BattleContext& ctx) override;
 };
 
 
-class archer : public Unit{
-    public:
-    archer();
+class archer : public Unit {
+public:
+    explicit archer(const std::string& id);
 
-    virtual bool IsHero() const override;
-    virtual void OnTurn(BattleContext& ctx) override;
-    
-    
-
+    bool IsHero() const override;
+    int Power() const override;
+    void OnTurn(BattleContext& ctx) override;
 };
 
 
