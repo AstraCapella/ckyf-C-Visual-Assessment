@@ -39,6 +39,7 @@ namespace abyss {
 
     void Battle::SpawnEnemyUnit(std::shared_ptr<Unit> unit){
         army_.AddUnit(unit);
+        unit->Announce();
     }
 
     void RunAllStages(){
